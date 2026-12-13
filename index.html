@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ru" class="preloading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>m1lwh / Java, Minecraft, Debian</title>
+
+  <meta name="description" content="m1lwh: моды и плагины для Minecraft, Wubba Lubba Craft, Java, Debian и i3wm.">
+  <meta name="keywords" content="m1lwh, Minecraft, Fabric, Java, плагины, моды, Wubba Lubba Craft, Debian, i3wm">
+  <meta name="author" content="m1lwh">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#010103">
+  <link rel="canonical" href="https://m1lwh.github.io/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="m1lwh / Java, Minecraft, Debian">
+  <meta property="og:description" content="Моды и плагины для Minecraft, Wubba Lubba Craft, Java, Debian и i3wm.">
+  <meta property="og:image" content="assets/og-cover.png">
+  <meta property="og:url" content="https://m1lwh.github.io/">
+  <meta property="og:site_name" content="m1lwh">
+  <meta property="profile:username" content="m1lwh">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="m1lwh / Java, Minecraft, Debian">
+  <meta name="twitter:description" content="Моды и плагины для Minecraft, Wubba Lubba Craft, Java, Debian и i3wm.">
+  <meta name="twitter:image" content="assets/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=18">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "m1lwh",
+    "alternateName": "m1lwhs",
+    "url": "https://m1lwh.github.io/",
+    "jobTitle": "Java Developer",
+    "description": "Java developer making Minecraft mods and plugins. Debian and i3wm user.",
+    "sameAs": [
+      "https://github.com/m1lwh",
+      "https://t.me/m1lwh"
+    ],
+    "knowsAbout": ["Java", "Minecraft", "Fabric", "Paper", "Python", "Debian", "i3wm", "Git"]
+  }
+  </script>
+
+  <noscript>
+    <style>#preloader { display: none !important; }</style>
+  </noscript>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-help-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6z"/><path d="M14 4h4v16h-4z"/></symbol>
+    <symbol id="i-skip-back" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+    <symbol id="i-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="b-json" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol>
+    <symbol id="b-yaml" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4 5h6"/><circle cx="12.5" cy="5" r="0.9"/><path d="M16 5h4"/><path d="M7 10h5"/><circle cx="14.5" cy="10" r="0.9"/><path d="M18 10h2"/><path d="M10 15h5"/><circle cx="17.5" cy="15" r="0.9"/><path d="M20 15h1"/></symbol>
+    <symbol id="b-minecraft" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m3 8 2.2-3 2.2 3L9.4 5l2.2 3 2.2-2.5L16 8l2.2-3L21 8"/><path d="M3 8h18v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 15h6"/></symbol>
+  </svg>
+
+  <div id="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner">
+      <div class="preloader-logo">m1lwh</div>
+      <div class="preloader-sub">Java · Minecraft · Debian</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+      <div class="preloader-status">загрузка…</div>
+    </div>
+  </div>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg-aurora">
+      <div class="aurora-1"></div>
+      <div class="aurora-2"></div>
+      <div class="aurora-3"></div>
+    </div>
+    <div class="bg-nebula"></div>
+    <div class="bg-nebula-2"></div>
+    <div class="bg-glow"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <div id="progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main" data-i18n-attr="text|a_skip">К содержанию</a>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="m1lwh">
+        <span class="nav-logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-command"></use></svg></span>
+        <span>m1lwh</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#hero" class="nav-link active" data-i18n="nav_home">Главная</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">Обо мне</a>
+        <a href="#projects" class="nav-link" data-i18n="nav_projects">Проекты</a>
+        <a href="#games" class="nav-link" data-i18n="nav_games">Игры</a>
+        <a href="#skills" class="nav-link" data-i18n="nav_skills">Стек</a>
+        <a href="#journey" class="nav-link" data-i18n="nav_journey">Путь</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Контакты</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn music-toggle" id="music-btn" data-action="musicPop" data-i18n-attr="aria-label|a_music" aria-pressed="false" aria-expanded="false">
+          <svg class="icon icon-on" aria-hidden="true"><use href="#i-volume-x"></use></svg>
+          <svg class="icon icon-off" aria-hidden="true"><use href="#i-volume-2"></use></svg>
+        </button>
+        <div class="music-pop" id="music-pop" data-i18n-attr="aria-label|a_music_pop" aria-label="Музыкальный плеер">
+          <div class="music-pop-head">
+            <div class="music-pop-art" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg>
+            </div>
+            <div class="music-meta">
+              <div class="music-title" id="music-title">For the Damaged Coda</div>
+              <div class="music-artist" id="music-artist">Blonde Redhead</div>
+            </div>
+            <button class="icon-btn music-star" id="music-star" type="button" data-i18n-attr="aria-label|a_music_star" aria-label="Сделать песней по умолчанию" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            </button>
+          </div>
+          <div class="music-progress">
+            <input id="music-seek" type="range" min="0" max="1000" step="1" value="0" data-i18n-attr="aria-label|a_music_seek" aria-label="Перемотка">
+            <div class="music-times">
+              <span id="music-cur">0:00</span>
+              <span id="music-dur">0:00</span>
+            </div>
+          </div>
+          <div class="music-pop-row">
+            <button class="icon-btn music-mini" id="music-shuffle" type="button" data-i18n-attr="aria-label|a_music_shuffle" aria-label="Перемешать" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+            </button>
+            <button class="icon-btn music-mini" id="music-prev" type="button" data-i18n-attr="aria-label|a_music_prev" aria-label="Предыдущий трек">
+              <svg class="icon" aria-hidden="true"><use href="#i-skip-back"></use></svg>
+            </button>
+            <button class="icon-btn music-pp" id="music-pp" type="button" data-i18n-attr="aria-label|a_music_pp" aria-label="Воспроизведение / пауза" aria-pressed="false">
+              <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+              <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+            </button>
+            <button class="icon-btn music-mini" id="music-next" type="button" data-i18n-attr="aria-label|a_music_next" aria-label="Следующий трек">
+              <svg class="icon" aria-hidden="true"><use href="#i-skip-forward"></use></svg>
+            </button>
+            <button class="icon-btn music-mini" id="music-repeat" type="button" data-i18n-attr="aria-label|a_music_repeat" aria-label="Повторять трек" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-repeat"></use></svg>
+            </button>
+          </div>
+          <div class="music-vol-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-volume-2"></use></svg>
+            <input id="music-vol" type="range" min="0" max="100" step="1" value="8" data-i18n-attr="aria-label|a_vol" aria-label="Громкость музыки">
+            <span class="music-vol-val" id="music-vol-val">8%</span>
+          </div>
+          <div class="music-list" id="music-list" data-i18n-attr="aria-label|a_music_list" aria-label="Список песен">
+            <div class="music-item" data-idx="0">
+              <button class="music-item-main" type="button" data-play="0">
+                <span class="music-item-num">1</span>
+                <span class="music-item-name">For the Damaged Coda<em>Blonde Redhead</em></span>
+                <span class="music-item-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+              </button>
+              <button class="music-item-star" type="button" data-star="0" data-i18n-attr="aria-label|a_music_star" aria-label="Сделать песней по умолчанию" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              </button>
+            </div>
+            <div class="music-item" data-idx="1">
+              <button class="music-item-main" type="button" data-play="1">
+                <span class="music-item-num">2</span>
+                <span class="music-item-name">it's like i'm not even here<em>shadowmixed</em></span>
+                <span class="music-item-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+              </button>
+              <button class="music-item-star" type="button" data-star="1" data-i18n-attr="aria-label|a_music_star" aria-label="Сделать песней по умолчанию" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn has-dot hide-mobile" data-action="paletteOpen" data-i18n-attr="aria-label|a_palette" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-command"></use></svg>
+        </button>
+        <a class="icon-btn hide-mobile" href="https://github.com/m1lwh" target="_blank" rel="noopener" data-i18n-attr="aria-label|a_github">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button data-lang="ru" aria-pressed="true">RU</button>
+          <button data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn burger" aria-label="Меню" aria-expanded="false" data-i18n-attr="aria-label|a_menu">
+          <svg class="icon icon-on" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-off" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile">
+      <a href="#hero" class="nav-link active" data-i18n="nav_home">Главная</a>
+      <a href="#about" class="nav-link" data-i18n="nav_about">Обо мне</a>
+      <a href="#projects" class="nav-link" data-i18n="nav_projects">Проекты</a>
+      <a href="#games" class="nav-link" data-i18n="nav_games">Игры</a>
+      <a href="#skills" class="nav-link" data-i18n="nav_skills">Стек</a>
+      <a href="#journey" class="nav-link" data-i18n="nav_journey">Путь</a>
+      <a href="#contact" class="nav-link" data-i18n="nav_contact">Контакты</a>
+      <div class="nav-actions">
+        <button class="icon-btn has-dot" data-action="paletteOpen" data-i18n-attr="aria-label|a_palette" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-command"></use></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/m1lwh" target="_blank" rel="noopener" data-i18n-attr="aria-label|a_github">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/img/hero/bg.webp" alt="" fetchpriority="high">
+      </div>
+
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-badge" data-reveal>
+              <span class="dot"></span>
+              <span class="badge-text" data-hero-badge data-i18n="hero_badge">Собираю моды и плагины, иногда ломаю сборку.</span>
+            </div>
+            <p class="hero-role-line" data-reveal>
+              <span data-i18n="hero_greeting">Привет, меня зовут</span>
+              <span class="hero-name" aria-hidden="true">m1lwh</span>
+              <span class="caret" aria-hidden="true"></span>
+            </p>
+            <p class="hero-tagline" data-i18n="hero_tagline" data-reveal>
+              Пишу на Java, делаю моды и плагины для Minecraft, вожусь с Debian и i3wm. Сейчас больше всего времени уходит на Wubba Lubba Craft.
+            </p>
+            <div class="hero-cta" data-reveal>
+              <a class="btn btn-primary" href="#projects">
+                <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+                <span data-i18n="hero_btn_projects">Проекты</span>
+                <span class="shimmer-line"></span>
+              </a>
+              <a class="btn btn-ghost" href="#contact">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                <span data-i18n="hero_btn_contact">Написать</span>
+              </a>
+              <a class="btn btn-github" href="https://github.com/m1lwh" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <div class="hero-stats" data-reveal>
+              <div class="stat">
+                <div class="stat-num stat-num-wrap">Java</div>
+                <div class="stat-label" data-i18n="stat_1_l">основной язык</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num stat-num-wrap">Minecraft</div>
+                <div class="stat-label" data-i18n="stat_2_l">моды и плагины</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num stat-num-wrap">Debian + i3wm</div>
+                <div class="stat-label" data-i18n="stat_3_l">рабочая система</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num stat-num-wrap">GitHub</div>
+                <div class="stat-label" data-i18n="stat_4_l">код и релизы</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <div class="avatar-wrap">
+              <div class="avatar-inner">
+                <img src="assets/img/avatar-hero.webp?v=18" alt="m1lwh" fetchpriority="high">
+              </div>
+            </div>
+            <div class="avatar-status">
+              <span class="dot"></span>
+              <span data-i18n="hero_avatar_status">обычно за компьютером</span>
+            </div>
+            <div class="chip chip-1">
+              <svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>
+              <i class="c-cyan">Java</i>
+            </div>
+            <div class="chip chip-2">
+              <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>
+              <i class="c-green">Fabric</i>
+            </div>
+            <div class="chip chip-3">
+              <svg class="icon icon-solid" aria-hidden="true"><use href="#b-minecraft"></use></svg>
+              <i class="c-violet">Minecraft</i>
+            </div>
+            <div class="chip chip-4">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+              <i class="c-amber">Debian</i>
+            </div>
+            <div class="chip chip-5">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+              <i class="c-cyan">GitHub</i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#about" aria-hidden="true">
+        <span class="mouse"></span>
+        <span data-i18n="hero_scroll">листай вниз</span>
+      </a>
+    </section>
+
+    <section class="section" id="terminal">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg>
+            <span data-i18n="term_eyebrow">Терминал</span>
+          </span>
+          <h2 class="section-title" data-i18n="term_title">Терминал</h2>
+          <p class="section-sub" data-i18n="term_hint">Это не настоящий shell. Небольшая оболочка с информацией обо мне.</p>
+        </div>
+
+        <div class="terminal" data-reveal>
+          <div class="term-body" aria-live="polite"></div>
+          <div class="term-input-row">
+            <span class="prompt"><span class="p-user">m1lwh</span><span class="p-at">@</span><span class="p-host">m1lwhPC</span><span class="p-path">:~</span><span class="p-doll">$</span></span>
+            <input class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+            <span data-i18n="about_eyebrow">Обо мне</span>
+          </span>
+          <h2 class="section-title" data-i18n="about_title">Пара слов о себе</h2>
+          <p class="section-sub" data-i18n="about_sub">Чем занимаюсь и как к этому пришёл</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-media" data-reveal>
+            <div class="deco-ring" aria-hidden="true"></div>
+            <div class="frame">
+              <img src="assets/img/gallery/desk.webp?v=18" alt="Мем про Dota" loading="lazy">
+            </div>
+          </div>
+
+          <div class="about-copy" data-reveal>
+            <h3><span data-i18n="about_hello">Привет, я </span><span class="hl">m1lwh</span></h3>
+            <p data-i18n="about_p1"></p>
+            <p data-i18n="about_p2"></p>
+            <p data-i18n="about_p3"></p>
+
+            <h4 data-i18n="about_ach_t">Что было</h4>
+            <ul class="ach">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span data-i18n="ach_1"></span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span data-i18n="ach_2"></span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span data-i18n="ach_3"></span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span data-i18n="ach_4"></span></li>
+            </ul>
+
+            <h4 data-i18n="about_tags_t">С чем работаю</h4>
+            <div class="tag-cloud">
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag" data-i18n="t_mc">Minecraft</span>
+              <span class="tag" data-i18n="t_plugins">Плагины</span>
+              <span class="tag" data-i18n="t_mods">Моды</span>
+              <span class="tag">Fabric</span>
+              <span class="tag">Paper</span>
+              <span class="tag">Debian</span>
+              <span class="tag">i3wm</span>
+              <span class="tag">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+            <span data-i18n="projects_eyebrow">Проекты</span>
+          </span>
+          <h2 class="section-title" data-i18n="projects_title">Проекты</h2>
+          <p class="section-sub" data-i18n="projects_sub">Сейчас в работе один, остальные уже закрыты. Пишу как есть.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-reveal>
+            <div class="project-media">
+              <img src="assets/img/projects/wubbalubbacraft.webp" alt="Wubba Lubba Craft" loading="lazy">
+              <span class="project-status status-active" data-i18n="wubba_status">В работе</span>
+            </div>
+            <div class="project-body">
+              <h3>Wubba Lubba Craft</h3>
+              <p data-i18n="wubba_desc"></p>
+              <div class="project-tech">
+                <span>Java 25</span><span>Fabric</span><span>Minecraft 26.3</span><span>Gradle</span>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="https://modrinth.com/user/m1lwh" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                  <span data-i18n="btn_modrinth">Modrinth</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-media">
+              <img src="assets/img/projects/server.webp" alt="FunsMine" loading="lazy">
+              <span class="project-status status-done" data-i18n="funsmine_status">Закрыт</span>
+            </div>
+            <div class="project-body">
+              <h3>FunsMine</h3>
+              <p data-i18n="funsmine_desc"></p>
+              <div class="project-tech">
+                <span>Paper</span><span>Java</span><span>Linux</span><span>Плагины</span>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="#contact">
+                  <svg class="icon" aria-hidden="true"><use href="#i-message-circle"></use></svg>
+                  <span data-i18n="btn_ask">Спросить</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-media">
+              <img src="assets/img/projects/winter.webp" alt="WinterClient" loading="lazy">
+              <span class="project-status status-inactive" data-i18n="winter_status">Заброшен</span>
+            </div>
+            <div class="project-body">
+              <h3>WinterClient</h3>
+              <p data-i18n="winter_desc"></p>
+              <div class="project-tech">
+                <span>Java</span><span>Gradle</span><span>Mixin</span><span>1.16.5</span>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-sm btn-ghost" href="#contact">
+                  <svg class="icon" aria-hidden="true"><use href="#i-message-circle"></use></svg>
+                  <span data-i18n="btn_details">Подробнее</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-media">
+              <img src="assets/img/projects/milwhario/logo.jpg" alt="MilwharioVisual" loading="lazy">
+              <span class="project-status status-done" data-i18n="milwhario_status">Закрыт</span>
+            </div>
+            <div class="project-body">
+              <h3>MilwharioVisual</h3>
+              <p data-i18n="milwhario_desc"></p>
+              <div class="project-tech">
+                <span>Java</span><span>Minecraft 1.21.11</span><span>Visual</span><span>C# Launcher</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-gamepad-2"></use></svg>
+            <span data-i18n="games_eyebrow">Игры</span>
+          </span>
+          <h2 class="section-title" data-i18n="games_title">Игры</h2>
+          <p class="section-sub" data-i18n="games_sub">Во что играю, когда не пишу код.</p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card" data-reveal>
+            <div class="game-media">
+              <img src="assets/img/games/minecraft.webp" alt="Minecraft" loading="lazy">
+              <span class="game-badge" data-i18n="g_mc_badge">До сих пор</span>
+            </div>
+            <div class="game-body">
+              <h3>Minecraft</h3>
+              <p data-i18n="g_mc_desc"></p>
+            </div>
+          </article>
+
+          <article class="game-card" data-reveal>
+            <div class="game-media">
+              <img src="assets/img/games/manhunt2.webp" alt="Manhunt 2" loading="lazy">
+              <span class="game-badge" data-i18n="g_manhunt_badge">Хоррор</span>
+            </div>
+            <div class="game-body">
+              <h3>Manhunt 2</h3>
+              <p data-i18n="g_manhunt_desc"></p>
+            </div>
+          </article>
+
+          <article class="game-card" data-reveal>
+            <div class="game-media">
+              <img src="assets/img/games/postal2.webp" alt="Postal 2" loading="lazy">
+              <span class="game-badge" data-i18n="g_postal_badge">Чёрный юмор</span>
+            </div>
+            <div class="game-body">
+              <h3>Postal 2</h3>
+              <p data-i18n="g_postal_desc"></p>
+            </div>
+          </article>
+
+          <article class="game-card" data-reveal>
+            <div class="game-media">
+              <img src="assets/img/games/fnf.webp" alt="Friday Night Funkin'" loading="lazy">
+              <span class="game-badge" data-i18n="g_fnf_badge">Ритм</span>
+            </div>
+            <div class="game-body">
+              <h3>Friday Night Funkin'</h3>
+              <p data-i18n="g_fnf_desc"></p>
+            </div>
+          </article>
+
+          <article class="game-card" data-reveal>
+            <div class="game-media">
+              <img src="assets/img/games/amongus.webp" alt="Among Us" loading="lazy">
+              <span class="game-badge" data-i18n="g_among_badge">С друзьями</span>
+            </div>
+            <div class="game-body">
+              <h3>Among Us</h3>
+              <p data-i18n="g_among_desc"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>
+            <span data-i18n="skills_eyebrow">Стек</span>
+          </span>
+          <h2 class="section-title" data-i18n="skills_title">Технический стек</h2>
+          <p class="section-sub" data-i18n="skills_sub">Без процентов и «уровней владения». Просто то, чем пользуюсь.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>
+              </div>
+              <div>
+                <div class="skill-name">Java</div>
+                <div class="skill-note" data-i18n="sk_java_note">основной язык</div>
+              </div>
+            </div>
+            <p class="skill-desc" data-i18n="sk_java_desc"></p>
+            <div class="skill-tags"><span>Paper</span><span>Spigot</span><span>Fabric</span><span>Forge</span><span>Gradle</span></div>
+          </div>
+
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon violet">
+                <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg>
+              </div>
+              <div>
+                <div class="skill-name">Python</div>
+                <div class="skill-note" data-i18n="sk_python_note">для мелочей</div>
+              </div>
+            </div>
+            <p class="skill-desc" data-i18n="sk_python_desc"></p>
+            <div class="skill-tags"><span>Scripts</span><span>Logs</span><span>Automation</span></div>
+          </div>
+
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon green">
+                <svg class="icon icon-solid" aria-hidden="true"><use href="#b-minecraft"></use></svg>
+              </div>
+              <div>
+                <div class="skill-name">Minecraft</div>
+                <div class="skill-note" data-i18n="sk_mc_note">моды и плагины</div>
+              </div>
+            </div>
+            <p class="skill-desc" data-i18n="sk_mc_desc"></p>
+            <div class="skill-tags"><span>Fabric</span><span>Paper</span><span>Spigot</span><span>26.3</span><span>1.21.x</span></div>
+          </div>
+
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon pink">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+              </div>
+              <div>
+                <div class="skill-name" data-i18n="sk_linux">Linux</div>
+                <div class="skill-note">Debian + i3wm</div>
+              </div>
+            </div>
+            <p class="skill-desc" data-i18n="sk_linux_desc"></p>
+            <div class="skill-tags"><span>Debian</span><span>i3wm</span><span>bash</span><span>systemd</span></div>
+          </div>
+
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon orange">
+                <svg class="icon" aria-hidden="true"><use href="#i-git-branch"></use></svg>
+              </div>
+              <div>
+                <div class="skill-name">Git</div>
+                <div class="skill-note" data-i18n="sk_git_note">версии и релизы</div>
+              </div>
+            </div>
+            <p class="skill-desc" data-i18n="sk_git_desc"></p>
+            <div class="skill-tags"><span>GitHub</span><span>tags</span><span>changelog</span></div>
+          </div>
+
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon amber">
+                <svg class="icon" aria-hidden="true"><use href="#i-code-xml"></use></svg>
+              </div>
+              <div>
+                <div class="skill-name" data-i18n="sk_loc">Перевод</div>
+                <div class="skill-note" data-i18n="sk_loc_note">локализация</div>
+              </div>
+            </div>
+            <p class="skill-desc" data-i18n="sk_loc_desc"></p>
+            <div class="skill-tags"><span>JSON</span><span>YAML</span><span>RU</span><span>EN</span></div>
+          </div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track" id="marquee-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>
+            <span data-i18n="journey_eyebrow">Путь</span>
+          </span>
+          <h2 class="section-title" data-i18n="journey_title">Как это было</h2>
+          <p class="section-sub" data-i18n="journey_sub">Коротко, без вдохновляющих цитат.</p>
+        </div>
+
+        <div class="journey">
+          <div class="journey-rail" aria-hidden="true">
+            <div class="journey-line"><span class="journey-fill" id="journey-fill"></span></div>
+            <span class="j-sticky" id="j-sticky">2019</span>
+          </div>
+          <div class="j-item" data-reveal>
+            <span class="j-dot" aria-hidden="true"></span>
+            <div class="j-year">2019-2020</div>
+            <div class="j-card">
+              <h3 data-i18n="j1_t">Первый мод</h3>
+              <p data-i18n="j1_d1"></p>
+              <p data-i18n="j1_d2"></p>
+            </div>
+          </div>
+          <div class="j-item" data-reveal>
+            <span class="j-dot" aria-hidden="true"></span>
+            <div class="j-year">2021</div>
+            <div class="j-card">
+              <h3 data-i18n="j2_t">Java и первые плагины</h3>
+              <p data-i18n="j2_d1"></p>
+              <p data-i18n="j2_d2"></p>
+              <p data-i18n="j2_d3"></p>
+            </div>
+          </div>
+          <div class="j-item" data-reveal>
+            <span class="j-dot" aria-hidden="true"></span>
+            <div class="j-year">2022</div>
+            <div class="j-card">
+              <h3 data-i18n="j3_t">WinterClient и Debian</h3>
+              <p data-i18n="j3_d1"></p>
+              <p data-i18n="j3_d2"></p>
+              <p data-i18n="j3_d3"></p>
+            </div>
+          </div>
+          <div class="j-item" data-reveal>
+            <span class="j-dot" aria-hidden="true"></span>
+            <div class="j-year">2023</div>
+            <div class="j-card">
+              <h3>FunsMine</h3>
+              <p data-i18n="j4_d1"></p>
+              <p data-i18n="j4_d2"></p>
+              <p data-i18n="j4_d3"></p>
+            </div>
+          </div>
+          <div class="j-item" data-reveal>
+            <span class="j-dot" aria-hidden="true"></span>
+            <div class="j-year">2024</div>
+            <div class="j-card">
+              <h3>MilwharioVisual</h3>
+              <p data-i18n="j5_d1"></p>
+              <p data-i18n="j5_d2"></p>
+              <p data-i18n="j5_d3"></p>
+            </div>
+          </div>
+          <div class="j-item" data-reveal>
+            <span class="j-dot" aria-hidden="true"></span>
+            <div class="j-year" data-i18n="j6_y">2025 - сейчас</div>
+            <div class="j-card">
+              <h3 data-i18n="j6_t">Wubba Lubba Craft</h3>
+              <p data-i18n="j6_d1"></p>
+              <p data-i18n="j6_d2"></p>
+              <p data-i18n="j6_d3"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="philosophy">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+            <span data-i18n="phil_eyebrow">Принципы</span>
+          </span>
+          <h2 class="section-title" data-i18n="phil_title">Как я работаю</h2>
+        </div>
+
+        <div class="phil-grid">
+          <div class="phil-card" data-reveal>
+            <div class="phil-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            </div>
+            <h3 data-i18n="phil_os_t">Debian + i3wm</h3>
+            <p data-i18n="phil_os_d"></p>
+          </div>
+          <div class="phil-card" data-reveal>
+            <div class="phil-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-code-xml"></use></svg>
+            </div>
+            <h3 data-i18n="phil_lang_t">Java + Python</h3>
+            <p data-i18n="phil_lang_d"></p>
+          </div>
+          <div class="phil-card" data-reveal>
+            <div class="phil-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg>
+            </div>
+            <h3 data-i18n="phil_release_t">Аккуратные релизы</h3>
+            <p data-i18n="phil_release_d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-help-circle"></use></svg>
+            <span data-i18n="faq_eyebrow">Вопросы</span>
+          </span>
+          <h2 class="section-title" data-i18n="faq_title">Частые вопросы</h2>
+        </div>
+
+        <div class="faq" data-reveal>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq1_q">Чем занимаешься?</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <div class="faq-a-wrap">
+              <div class="faq-a"><p data-i18n="faq1_a"></p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq2_q">Можно поиграть на твоём сервере?</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <div class="faq-a-wrap">
+              <div class="faq-a"><p data-i18n="faq2_a"></p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq3_q">Открыт к сотрудничеству?</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <div class="faq-a-wrap">
+              <div class="faq-a"><p data-i18n="faq3_a"></p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq4_q">Почему Debian и i3wm?</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <div class="faq-a-wrap">
+              <div class="faq-a"><p data-i18n="faq4_a"></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+            <span data-i18n="contact_eyebrow">Контакты</span>
+          </span>
+          <h2 class="section-title" data-i18n="contact_title">Контакты</h2>
+          <p class="section-sub" data-i18n="contact_sub">GitHub, Telegram и Discord. Без формы обратной связи.</p>
+        </div>
+
+        <div class="contact-grid" data-reveal>
+          <a class="contact" href="https://github.com/m1lwh" target="_blank" rel="noopener">
+            <span class="contact-icon gh">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+            </span>
+            <span class="c-label">GitHub</span>
+            <span class="c-value">github.com/m1lwh</span>
+          </a>
+          <a class="contact" href="https://t.me/m1lwh" target="_blank" rel="noopener">
+            <span class="contact-icon tg">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            </span>
+            <span class="c-label">Telegram</span>
+            <span class="c-value">@m1lwh</span>
+          </a>
+          <button class="contact" type="button" data-copy="m1lwhs">
+            <span class="contact-icon dc">
+              <svg class="icon" aria-hidden="true"><use href="#i-message-circle"></use></svg>
+            </span>
+            <span class="c-label" data-i18n="c_discord">Discord / скопировать</span>
+            <span class="c-value">m1lwhs</span>
+          </button>
+        </div>
+
+        <div class="collab" data-i18n="collab_note" data-reveal></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo" aria-label="m1lwh">
+            <span class="nav-logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-command"></use></svg></span>
+            <span>m1lwh</span>
+          </a>
+          <p data-i18n="footer_about"></p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_nav">Навигация</h4>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#about" data-i18n="nav_about">Обо мне</a>
+            <a href="#projects" data-i18n="nav_projects">Проекты</a>
+            <a href="#games" data-i18n="nav_games">Игры</a>
+            <a href="#skills" data-i18n="nav_skills">Стек</a>
+            <a href="#journey" data-i18n="nav_journey">Путь</a>
+            <a href="#contact" data-i18n="nav_contact">Контакты</a>
+          </nav>
+        </div>
+        <div>
+          <h4 data-i18n="footer_social">Ссылки</h4>
+          <div class="footer-social">
+            <a class="icon-btn" href="https://github.com/m1lwh" target="_blank" rel="noopener" data-i18n-attr="aria-label|a_github" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+            </a>
+            <a class="icon-btn" href="https://t.me/m1lwh" target="_blank" rel="noopener" data-i18n-attr="aria-label|a_telegram" aria-label="Telegram">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> m1lwh</span>
+        <span data-i18n="footer_handmade">HTML / CSS / JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" type="button" data-i18n-attr="aria-label|a_top" aria-label="Наверх">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <div id="palette" role="dialog" aria-modal="true" data-i18n-attr="aria-label|a_palette" aria-label="Командная палитра">
+    <div class="palette-panel">
+      <div class="palette-input-row">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="palette-input" type="text" data-i18n-attr="placeholder|pal_placeholder" placeholder="Куда перейти?" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="palette-list"></div>
+      <div class="palette-foot">
+        <span><kbd class="kbd">↑↓</kbd> <span data-i18n="pal_foot_nav">навигация</span></span>
+        <span><kbd class="kbd">↵</kbd> <span data-i18n="pal_foot_open">открыть</span></span>
+        <span><kbd class="kbd">esc</kbd> <span data-i18n="pal_foot_close">закрыть</span></span>
+      </div>
+    </div>
+  </div>
+
+  <button id="term-restore" type="button" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg>
+    <span data-i18n="a_term_restore">Восстановить терминал</span>
+  </button>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/i18n.js?v=18"></script>
+  <script src="js/main.js?v=18"></script>
+</body>
+</html>

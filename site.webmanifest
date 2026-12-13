@@ -1,0 +1,14 @@
+{
+  "name": "m1lwh",
+  "short_name": "m1lwh",
+  "description": "Моды и плагины для Minecraft, Wubba Lubba Craft, Java, Debian и i3wm.",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020308",
+  "theme_color": "#010103",
+  "icons": [
+    { "src": "assets/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
